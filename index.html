@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Letter Brain</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%232f6df6'/%3E%3Ctext x='8' y='12.5' font-size='11' text-anchor='middle' fill='white' font-family='monospace'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="title">
+    <h1>Tiny Letter Brain</h1>
+    <p class="sub">A very small language model that learns inside this page.</p>
+  </div>
+  <div class="engine" id="engineLine">Looking for WebGPU…</div>
+</header>
+
+<main class="grid">
+  <div class="col">
+
+    <section class="card">
+      <h2>1. Text for it to learn</h2>
+      <p class="help">Simple words and short lines work best. Change it to anything you like.</p>
+      <textarea id="data" spellcheck="false" aria-label="Training text"></textarea>
+      <div class="row wrap">
+        <button id="starterBtn" class="ghost">Starter story</button>
+        <button id="pasteBtn" class="ghost">Paste my text</button>
+        <label class="filebtn">Load a .txt<input type="file" id="fileInput" accept=".txt,text/plain"></label>
+        <span class="muted" id="dataInfo"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Train it</h2>
+      <div class="row">
+        <button id="trainBtn" class="primary">TRAIN</button>
+        <button id="stopBtn" disabled>STOP</button>
+        <span class="muted" id="runState">not training</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="lossNum">—</div><div class="lbl">loss</div></div>
+        <div class="stat"><div class="num" id="stepNum">0</div><div class="lbl">step</div></div>
+        <div class="stat"><div class="num" id="timeNum">0:00</div><div class="lbl">time</div></div>
+      </div>
+      <p class="hint" id="hint">Press TRAIN to start.</p>
+      <canvas id="chart"></canvas>
+      <p class="help tiny">Loss is how surprised the model is by the next letter. Lower is better. It starts near 3.4, which is pure guessing.</p>
+    </section>
+
+  </div>
+
+  <div class="col">
+
+    <section class="card">
+      <h2>3. Watch it learn to babble</h2>
+      <p class="help">A new sample appears while it trains. First came noise, then word shapes.</p>
+      <div id="samples" class="samples"><p class="empty">No samples yet.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Give it a prompt</h2>
+      <div class="row">
+        <input id="prompt" type="text" value="pip " spellcheck="false" aria-label="Prompt">
+        <button id="genBtn" class="primary">GENERATE</button>
+      </div>
+      <label class="slider">Temperature <span id="tempVal">0.8</span>
+        <input id="temp" type="range" min="0.2" max="1.5" step="0.05" value="0.8">
+      </label>
+      <label class="slider">Length <span id="lenVal">140</span> letters
+        <input id="len" type="range" min="20" max="240" step="10" value="140">
+      </label>
+      <pre id="out" class="out">Press GENERATE and it will add letters after your prompt.</pre>
+    </section>
+
+    <section class="card">
+      <h2>5. Keep it, and what it is</h2>
+      <div class="row wrap">
+        <button id="saveBtn">SAVE</button>
+        <button id="loadBtn">LOAD</button>
+        <span class="muted" id="saveInfo">Nothing saved yet.</span>
+      </div>
+      <p class="about" id="paramLine">Counting the parameters…</p>
+      <p class="about">This is a tiny language model. It reads the letters before a spot, then guesses the next letter. It has one small stack of attention layers, so it is silly. A real chat model has thousands of times more room to think, and it still makes things up.</p>
+    </section>
+
+  </div>
+</main>
+
+<script src="starter.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
